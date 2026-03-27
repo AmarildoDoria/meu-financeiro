@@ -1,0 +1,28 @@
+// Este é o ficheiro que desenha o seu "Cofre"
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// GAVETA 1: As Transações (Entradas e Saídas)
+model Transaction {
+  id          String   @id @default(uuid())
+  description String   // Ex: "Compra de Supermercado"
+  amount      Decimal  // Valor: 50.00
+  type        String   // Se é "INCOME" (Ganho) ou "EXPENSE" (Gasto)
+  category    String   // Ex: "Alimentação"
+  createdAt   DateTime @default(now()) // O dia e hora que aconteceu
+}
+
+// GAVETA 2: O Utilizador (Você)
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  name     String
+  password String // A sua chave de acesso
+}

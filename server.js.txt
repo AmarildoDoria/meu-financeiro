@@ -1,0 +1,37 @@
+const express = require('express');
+const cors = require('cors');
+const { PrismaClient } = require('@prisma/client');
+
+const app = express();
+const prisma = new PrismaClient();
+
+app.use(cors());
+app.use(express.json());
+
+// Rota para ver o saldo (O que o app pergunta ao motor)
+app.get('/saldo', async (req, res) => {
+  const transacoes = await prisma.transaction.findMany();
+  const total = transacoes.reduce((acc, current) => {
+    return current.type === 'INCOME' ? acc + Number(current.amount) : acc - Number(current.amount);
+  }, 0);
+  res.json({ saldoAtual: total });
+});
+
+// Rota para cadastrar um gasto ou ganho
+app.post('/nova-transacao', async (req, res) => {
+  const { descricao, valor, tipo, categoria } = req.body;
+  const nova = await prisma.transaction.create({
+    data: {
+      description: descricao,
+      amount: valor,
+      type: tipo, // 'INCOME' para ganho, 'EXPENSE' para gasto
+      category: categoria
+    }
+  });
+  res.status(201).json(nova);
+});
+
+// Liga o motor na porta 3000
+app.listen(3000, () => {
+  console.log("Motor financeiro ligado e rodando na porta 3000!");
+});

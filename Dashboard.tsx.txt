@@ -1,0 +1,57 @@
+import React, { useState } from 'react';
+
+// Este é o componente que desenha a sua tela
+export const Dashboard = () => {
+  // Simulação de dados (O motor enviaria isso para cá)
+  const [saldo, setSaldo] = useState(15420.00);
+  const [gastos, setGastos] = useState(4950.00);
+
+  return (
+    <div style={{ fontFamily: 'sans-serif', backgroundColor: '#f8fafc', minHeight: '100vh', padding: '20px' }}>
+      <header style={{ marginBottom: '30px' }}>
+        <h1 style={{ color: '#1e293b' }}>Meu Controle Financeiro</h1>
+        <p style={{ color: '#64748b' }}>Bem-vindo ao seu resumo de Março/2026</p>
+      </header>
+
+      {/* BLOCOS DE RESUMO (OS CARDS) */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px' }}>
+        <div style={{ background: 'white', padding: '20px', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+          <p style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 'bold', margin: 0 }}>SALDO ATUAL</p>
+          <h2 style={{ fontSize: '24px', color: '#1e293b', margin: '10px 0' }}>R$ {saldo.toFixed(2)}</h2>
+        </div>
+
+        <div style={{ background: 'white', padding: '20px', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+          <p style={{ fontSize: '12px', color: '#ef4444', fontWeight: 'bold', margin: 0 }}>GASTOS DO MÊS</p>
+          <h2 style={{ fontSize: '24px', color: '#ef4444', margin: '10px 0' }}>- R$ {gastos.toFixed(2)}</h2>
+        </div>
+      </div>
+
+      {/* ÁREA DE LANÇAMENTO */}
+      <div style={{ background: 'white', padding: '20px', borderRadius: '12px', marginBottom: '30px' }}>
+        <h3 style={{ margin: '0 0 15px 0' }}>Novo Lançamento</h3>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <input type="text" placeholder="Descrição (ex: Almoço)" style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '6px', flex: 2 }} />
+          <input type="number" placeholder="Valor R$" style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '6px', flex: 1 }} />
+          <button style={{ backgroundColor: '#3b82f6', color: 'white', border: 'none', padding: '8px 15px', borderRadius: '6px', cursor: 'pointer' }}>
+            Salvar
+          </button>
+        </div>
+      </div>
+
+      {/* LISTA DE ÚLTIMAS TRANSAÇÕES */}
+      <div style={{ background: 'white', padding: '20px', borderRadius: '12px' }}>
+        <h3 style={{ margin: '0 0 15px 0' }}>Últimas Movimentações</h3>
+        <ul style={{ listStyle: 'none', padding: 0 }}>
+          <li style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid #f1f5f9' }}>
+            <span>Supermercado</span>
+            <span style={{ fontWeight: 'bold', color: '#ef4444' }}>- R$ 150,00</span>
+          </li>
+          <li style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0' }}>
+            <span>Salário Mensal</span>
+            <span style={{ fontWeight: 'bold', color: '#22c55e' }}>+ R$ 5.000,00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+};

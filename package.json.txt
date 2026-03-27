@@ -1,0 +1,21 @@
+{
+  "name": "meu-motor-financeiro",
+  "version": "1.0.0",
+  "description": "Cérebro do Controle de Finanças",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "pg": "^8.10.0",
+    "@prisma/client": "^4.12.0"
+  },
+  "devDependencies": {
+    "prisma": "^4.12.0",
+    "nodemon": "^2.0.22"
+  }
+}
